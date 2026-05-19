@@ -1,0 +1,19 @@
+<form onsubmit="return validatePhone()">
+  <input type="text" id="phone">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validatePhone() {
+  let phone = document.getElementById("phone").value;
+
+  let pattern = /^\d{10}$/;
+
+  if (!pattern.test(phone)) {
+    alert("Phone must be 10 digits only");
+    return false;
+  }
+
+  return true;
+}
+</script>

@@ -1,0 +1,17 @@
+<form onsubmit="return validateForm()">
+  <input type="text" id="name">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+  let name = document.getElementById("name").value;
+
+  if (name === "") {
+    alert("Name is required!");
+    return false; // stop form submission
+  }
+
+  return true;
+}
+</script>

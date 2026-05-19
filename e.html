@@ -1,0 +1,44 @@
+<form onsubmit="return validateForm()">
+  <input type="text" id="name" placeholder="Name"><br><br>
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <input type="password" id="password" placeholder="Password"><br><br>
+  <input type="text" id="phone" placeholder="Phone"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let phone = document.getElementById("phone").value;
+
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let passwordPattern = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+  let phonePattern = /^\d{10}$/;
+
+  if (name === "") {
+    alert("Name is required");
+    return false;
+  }
+
+  if (!emailPattern.test(email)) {
+    alert("Invalid email");
+    return false;
+  }
+
+  if (!passwordPattern.test(password)) {
+    alert("Weak password");
+    return false;
+  }
+
+  if (!phonePattern.test(phone)) {
+    alert("Invalid phone number");
+    return false;
+  }
+
+  alert("Form submitted successfully!");
+  return true;
+}
+</script>

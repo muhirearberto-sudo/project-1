@@ -1,0 +1,67 @@
+<form onsubmit="return validateEmail()">
+  <input type="text" id="email">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateEmail() {
+  let email = document.getElementById("email").value;
+
+  let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!pattern.test(email)) {
+    alert("Invalid email format!");
+    return false;
+  }
+  return true;
+}
+</script>
+
+4. Password Validation
+
+Rules:
+
+At least 8 characters
+Must include letters and numbers
+<form onsubmit="return validatePassword()">
+  <input type="password" id="password">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validatePassword() {
+  let password = document.getElementById("password").value;
+
+  let pattern = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+  if (!pattern.test(password)) {
+    alert("Password must be at least 8 characters and include letters and numbers");
+    return false;
+  }
+  return true;
+}
+</script>
+
+5. Phone Number Validation
+
+Example (10 digits only)
+
+<form onsubmit="return validatePhone()">
+  <input type="text" id="phone">
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validatePhone() {
+  let phone = document.getElementById("phone").value;
+
+  let pattern = /^\d{10}$/;
+
+  if (!pattern.test(phone)) {
+    alert("Phone must be 10 digits only");
+    return false;
+  }
+
+  return true;
+}
+</script>
